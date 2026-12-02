@@ -16,12 +16,18 @@ const icons = {
 const icon = icons[type as keyof typeof icons];
 const isSmall = size === "sm";
 
+// Links to external sites (anything with a `path`) are disabled because the
+// program has ended. Modal-opening pills (`modalId`) stay interactive.
+const isExternal = !modalId && !!path;
+
 const pillClasses = [
   "flex flex-row font-baloo-2 rounded-full items-center w-fit max-w-full shrink-0",
   isSmall ? "p-3 gap-4" : "p-3 sm:p-4 gap-4 sm:gap-8",
-  fill === "yes"
-    ? "bg-fusering-blue border-4 border-black/35 hover:shadow-card"
-    : "border-4 border-text-black hover:bg-fusering-blue hover:shadow-card",
+  isExternal
+    ? "bg-black/10 border-4 border-black/20 text-black/40 grayscale opacity-60 cursor-not-allowed pointer-events-none"
+    : fill === "yes"
+      ? "bg-fusering-blue border-4 border-black/35 hover:shadow-card"
+      : "border-4 border-text-black hover:bg-fusering-blue hover:shadow-card",
 ];
 
 const labelClasses = isSmall
@@ -37,9 +43,15 @@ const iconClasses = isSmall ? "w-6 h-auto" : "";
       {icon && <img src={icon.src} class:list={iconClasses} />}
     </button>
   ) : (
-    <a href={path} class:list={pillClasses}>
+    <span
+      class:list={pillClasses}
+      role="link"
+      aria-disabled="true"
+      tabindex="-1"
+      title="This program has now ended"
+    >
       <p class:list={labelClasses}>{label}</p>
       {icon && <img src={icon.src} class:list={iconClasses} />}
-    </a>
+    </span>
   )
 }

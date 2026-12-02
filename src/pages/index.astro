@@ -6,6 +6,7 @@ import PillOne from "../components/pill_one.astro";
 import Card from "../components/card.astro";
 import CardTwo from "../components/card_two.astro";
 import GalleryGrid from "../components/gallery_grid.astro";
+import Banner from "../components/banner.astro";
 
 // Images
 import hero_banner from "../assets/hero_banner.png";
@@ -57,6 +58,8 @@ import clubs_portal_screenshot from "../assets/clubs_portal_screenshot.png";
     </title>
   </head>
   <body class="bg-card-beige text-text-black font-jakarta-sans overflow-x-hidden w-full max-w-full">
+    <!-- Site-wide program ended banner -->
+    <Banner />
     <!--Main -->
     <main class="flex flex-col gap-6 w-full max-w-[2100px] mx-auto">
       <!-- Section 1: hero -->
@@ -469,6 +472,7 @@ import clubs_portal_screenshot from "../assets/clubs_portal_screenshot.png";
             ✕
           </button>
         </form>
+        <Banner variant="modal" />
         <h3 class="text-4xl font-baloo-2 font-bold">Info for clubs</h3>
         <p class="text-xl font-jakarta-sans leading-relaxed py-4">
           Fusering workshops now have a new home in the clubs portal! To run a
@@ -511,6 +515,7 @@ import clubs_portal_screenshot from "../assets/clubs_portal_screenshot.png";
             ✕
           </button>
         </form>
+        <Banner variant="modal" />
         <h3 class="text-4xl font-baloo-2 font-bold">Fusering Guide</h3>
         <p class="text-xl font-jakarta-sans leading-relaxed py-4">
           The new Fusering guide is still under construction and not quite ready

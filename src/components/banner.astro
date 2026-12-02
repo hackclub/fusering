@@ -1,0 +1,32 @@
+---
+// Site-wide "program ended" notice. Used both as a full-width banner across
+// the top of the site and as a compact notice inside modals that would
+// otherwise send people to an external site.
+const { variant = "site" } = Astro.props;
+
+const isModal = variant === "modal";
+
+const wrapperClasses = isModal
+  ? "flex flex-col gap-1 bg-fusering-orange text-fusering-beige border-4 border-black/35 rounded-2xl px-4 py-3 mb-4"
+  : "flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center bg-fusering-orange text-fusering-beige border-b-4 border-black/35 px-4 py-3 w-full";
+
+const headingClasses = isModal
+  ? "font-baloo-2 font-bold text-lg leading-tight"
+  : "font-baloo-2 font-bold text-base sm:text-xl leading-tight";
+
+const bodyClasses = isModal
+  ? "font-jakarta-sans text-sm leading-snug"
+  : "font-jakarta-sans text-sm sm:text-lg leading-snug";
+---
+
+<div class={wrapperClasses} role="region" aria-label="Program ended notice">
+  <p class={headingClasses}>This program has now ended.</p>
+  <p class={bodyClasses}>
+    Check out the latest workshops at{" "}
+    <a
+      href="https://clubs.hackclub.com/workshops"
+      class="font-semibold underline underline-offset-2 hover:text-white break-words"
+      >clubs.hackclub.com/workshops</a
+    >
+  </p>
+</div>
